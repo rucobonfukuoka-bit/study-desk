@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="STUDYガイド">
+<link rel="apple-touch-icon" href="apple-touch-icon-guide.png">
+<link rel="icon" href="apple-touch-icon-guide.png">
+<title>STUDY GUIDE — つかいかたガイド</title>
+<meta name="claude:search" content="STUDY DESK 勉強ダッシュボードの使い方ガイド。アプリの画面の見かた、毎日の使い方、テストと提出物の入れ方、ミスノート、スケジュールの立て方とやることリストの作り方、コピーして使えるひな形をまとめた、iPad向けの青い近未来デザインのマニュアルページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030814;--panel:rgba(5,15,34,.66);--line:rgba(90,180,255,.34);--line2:rgba(110,200,255,.7);
+  --cyan:#5fd2ff;--blue:#2f7bff;--text:#eaf4ff;--mute:#8fb0d6;--good:#58f0b0;--warn:#ffb84c;--alert:#ff4d5e;
+  --fd:'Orbitron','Noto Sans JP',sans-serif;--fj:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif;
+  --sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);--sa-r:env(safe-area-inset-right,0px);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--fj);font-size:15px;line-height:1.7;overscroll-behavior:none;-webkit-touch-callout:none;overflow:hidden}
+button,a{font-family:inherit;color:inherit}
+img{-webkit-user-drag:none}
+#bg{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:calc(10px + var(--sa-t)) calc(14px + var(--sa-r)) calc(10px + var(--sa-b)) calc(14px + var(--sa-l))}
+.top{display:flex;align-items:center;gap:12px;min-height:36px}
+.logo{font-family:var(--fd);font-weight:900;letter-spacing:.18em;font-size:18px;text-shadow:0 0 14px rgba(95,210,255,.6)}
+.logo b{color:var(--cyan)}
+.sub{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.sp{flex:1}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(47,123,255,.2);font-size:13px;font-weight:700;text-decoration:none}
+.back:active{background:rgba(47,123,255,.5)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;min-height:0}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 0 26px rgba(20,90,220,.14);min-height:0}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cyan);pointer-events:none}
+.panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+/* nav */
+.nav{display:flex;flex-direction:column;padding:10px;gap:6px;overflow-y:auto}
+.nav .mascot{display:flex;justify-content:center;margin:4px 0 6px}
+.nav .mascot img{height:128px;filter:drop-shadow(0 0 14px rgba(95,210,255,.6));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.nb{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(5,14,32,.55);font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.nb .n{font-family:var(--fd);font-size:11px;color:var(--cyan);width:22px;flex:0 0 auto}
+.nb.on{border-color:var(--cyan);background:rgba(30,90,180,.5);box-shadow:0 0 14px rgba(95,210,255,.4)}
+.nb:active{background:rgba(47,123,255,.4)}
+.nb.key{border-color:rgba(255,184,76,.6)}
+.nb.key .n{color:var(--warn)}
+/* content */
+.content{padding:16px 22px 28px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.content::-webkit-scrollbar{width:5px}.content::-webkit-scrollbar-thumb{background:var(--line2);border-radius:5px}
+.sec{display:none}.sec.on{display:block}
+.tag{font-family:var(--fd);font-size:10px;color:var(--cyan);letter-spacing:.22em}
+h1{margin:2px 0 4px;font-size:24px;line-height:1.35}
+h2{margin:22px 0 8px;font-size:17px;display:flex;align-items:center;gap:8px;line-height:1.4}
+h2::before{content:"";width:5px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),var(--blue));flex:0 0 auto}
+p{margin:6px 0}
+.lead{color:#cfe3ff;font-size:15px}
+.say{display:flex;gap:14px;align-items:flex-end;margin:12px 0}
+.say img{height:104px;flex:0 0 auto;filter:drop-shadow(0 0 12px rgba(95,210,255,.55))}
+.say .bb{position:relative;border:1px solid var(--line2);border-radius:14px;background:rgba(6,20,48,.8);padding:10px 16px;font-weight:700;box-shadow:0 0 20px rgba(60,160,255,.25)}
+.say .bb::before{content:"";position:absolute;left:-8px;bottom:22px;width:14px;height:14px;background:rgba(6,20,48,.95);border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg)}
+.steps{list-style:none;margin:8px 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:7px 0;border:1px solid var(--line);border-radius:8px;background:rgba(5,14,32,.5);min-height:48px}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:900;background:linear-gradient(180deg,var(--cyan),var(--blue));color:#04122a}
+.steps li b{color:var(--cyan)}
+.card{border:1px solid var(--line);border-radius:8px;background:rgba(5,14,32,.5);padding:10px 14px;margin:10px 0}
+.card.pt{border-color:rgba(255,184,76,.7);background:rgba(255,184,76,.07)}
+.card.pt>.ct{color:var(--warn)}
+.card.ok{border-color:rgba(88,240,176,.6)}
+.card.ng{border-color:rgba(255,77,94,.55)}
+.ct{font-weight:900;font-size:14px;margin-bottom:2px;color:var(--cyan)}
+.card.ok .ct{color:var(--good)}.card.ng .ct{color:#ff8f9b}
+ul.dot{margin:4px 0;padding-left:20px}ul.dot li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:rgba(47,123,255,.22);font-weight:700;white-space:nowrap}
+td.g{color:var(--good)}td.b{color:#ff8f9b}
+.k{display:inline-block;padding:1px 8px;border-radius:5px;border:1px solid var(--line2);background:rgba(47,123,255,.2);font-weight:700;font-size:13px;white-space:nowrap}
+.sj{display:inline-block;padding:1px 9px;border-radius:5px;font-size:12px;font-weight:900;color:#06101f;background:var(--c,#4cc9ff)}
+.tpl{position:relative;border:1px solid var(--line2);border-radius:8px;background:rgba(3,10,24,.8);padding:10px 14px 10px;margin:8px 0}
+.tpl .ttl{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tpl .ttl b{font-size:14px}
+.tpl pre{margin:0;font-family:var(--fj);font-size:14px;line-height:1.75;white-space:pre-wrap;color:#e0eeff}
+.cp{margin-left:auto;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--cyan);background:rgba(95,210,255,.2);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.cp:active{background:rgba(95,210,255,.5)}
+.cp.done{background:rgba(88,240,176,.3);border-color:var(--good)}
+/* screen map */
+.map{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:auto auto auto;gap:6px;margin:10px 0;font-size:13px;font-weight:700}
+.map>div{border:1px solid var(--line2);border-radius:6px;background:rgba(10,30,70,.6);padding:7px 8px;min-height:44px;display:flex;align-items:center;gap:6px}
+.map i{font-style:normal;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#04122a;font-family:var(--fd);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.map .c2{grid-column:2;grid-row:1/4;flex-direction:column;justify-content:center;text-align:center;background:rgba(20,60,130,.55)}
+.map .w{grid-column:1/4}
+.legend{margin:6px 0;padding:0;list-style:none;columns:2;column-gap:20px}
+.legend li{break-inside:avoid;margin:4px 0;display:flex;gap:8px;align-items:flex-start}
+.legend i{font-style:normal;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#04122a;font-family:var(--fd);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.flow span{border:1px solid var(--line2);background:rgba(47,123,255,.18);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
+.flow em{font-style:normal;color:var(--cyan)}
+.faq{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:rgba(5,14,32,.5)}
+.faq .q{width:100%;text-align:left;background:none;border:0;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:46px}
+.faq .q::after{content:"＋";margin-left:auto;color:var(--cyan);font-size:18px}
+.faq.on .q::after{content:"−"}
+.faq .a{display:none;padding:0 14px 12px}
+.faq.on .a{display:block}
+.foot{margin-top:24px;text-align:center;color:var(--mute);font-size:12px}
+@media (max-width:900px){
+  html,body{overflow:auto}
+  #app{height:auto;min-height:100dvh}
+  .wrap{grid-template-columns:1fr}
+  .nav{flex-direction:row;flex-wrap:wrap}.nav .mascot{display:none}
+  .nb{flex:1 1 44%}
+  .two{grid-template-columns:1fr}.legend{columns:1}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="app">
+  <div class="top">
+    <div class="logo">STUDY<b>GUIDE</b></div>
+    <div class="sub">つかいかたガイド</div>
+    <div class="sp"></div>
+    <a class="back" href="index.html">◀ ダッシュボードにもどる</a>
+  </div>
+  <div class="wrap">
+    <nav class="panel nav" id="nav">
+      <div class="mascot"><img id="mimg" src="assets/face_wave.webp" alt=""></div>
+      <button class="nb on" data-s="tour"><span class="n">01</span>画面の見かた</button>
+      <button class="nb" data-s="daily"><span class="n">02</span>毎日の使い方</button>
+      <button class="nb" data-s="plan"><span class="n">03</span>予定の入れ方</button>
+      <button class="nb" data-s="test"><span class="n">04</span>テスト・提出物・やり直し</button>
+      <button class="nb" data-s="miss"><span class="n">05</span>ミスノート</button>
+      <button class="nb key" data-s="howplan"><span class="n">06</span>スケジュールの立て方</button>
+      <button class="nb key" data-s="howtask"><span class="n">07</span>やることリストの作り方</button>
+      <button class="nb" data-s="faq"><span class="n">08</span>こまったとき</button>
+    </nav>
+    <main class="panel content" id="content">
+
+<!-- 01 -->
+<section class="sec on" id="s-tour">
+  <span class="tag">// 01 OVERVIEW</span>
+  <h1>画面の見かた</h1>
+  <p class="lead">横向きのiPadで、ひと目で「今日やること」がわかる画面だよ。まずは、どこに何があるかを見てみよう。</p>
+  <div class="say"><img src="assets/face_wave.webp" alt=""><div class="bb">ようこそ！ぼくはAIナビ。いっしょに勉強しよう！</div></div>
+  <div class="map">
+    <div><i>1</i>アナログ時計</div>
+    <div class="c2"><i>4</i>AIナビ（キャラ）<br>＋ ふきだし<br><br><i>6</i>ポモドーロ<br>タイマー</div>
+    <div><i>7</i>スケジュール</div>
+    <div><i>2</i>テストまで</div>
+    <div><i>8</i>やることリスト</div>
+    <div><i>3</i>達成度</div>
+    <div><i>5</i>ミスノート／集中が切れた</div>
+    <div class="w"><i>9</i>一週間の天気</div>
+  </div>
+  <ul class="legend">
+    <li><i>1</i><span>時計と日付。</span></li>
+    <li><i>2</i><span>次のテストまであと何日か。提出物の期限もここに出るよ。</span></li>
+    <li><i>3</i><span>今日のやることが何％できたか、7日間のグラフ。</span></li>
+    <li><i>4</i><span>AIナビ。はげましの声かけをしてくれて、タップすると反応するよ。</span></li>
+    <li><i>5</i><span>「📝ミスノート」と「😵集中が切れた…」のボタン。</span></li>
+    <li><i>6</i><span>勉強のタイマー。下の「NEXT」は、次にやること。</span></li>
+    <li><i>7</i><span>今日の勉強の予定（時間割）。◀ ▶ で別の日も見られるよ。</span></li>
+    <li><i>8</i><span>予定の中の「やること」。できたらタップしてチェック。</span></li>
+    <li><i>9</i><span>一週間の天気。</span></li>
+  </ul>
+  <div class="card"><div class="ct">右上のボタン</div>
+    <p><span class="k">☀</span> 画面を消さずに、フルスクリーンにする　<span class="k">⚙</span> せってい（タイマーの時間、教科の名前、天気の場所など）</p></div>
+</section>
+
+<!-- 02 -->
+<section class="sec" id="s-daily">
+  <span class="tag">// 02 DAILY</span>
+  <h1>毎日の使い方</h1>
+  <p class="lead">勉強をはじめるときは、この順番でやってみよう。むずかしい操作はないよ。</p>
+  <ol class="steps">
+    <li><b>今日の予定を見る。</b>右の「スケジュール」で、今日の時間割をたしかめる。光っているのが「今の時間」だよ。</li>
+    <li><b>「NEXT」を見る。</b>タイマーの下に、次にやることが出ているよ。まずはそれだけやればOK。</li>
+    <li><b>「▶ スタート」をおす。</b>集中タイマー（ふつうは25分）がはじまる。キャラも真剣モードになるよ。</li>
+    <li><b>タイマーが鳴ったら休憩。</b>5分休んで、また集中。4回やったら長い休憩（15分）だよ。</li>
+    <li><b>できたら、チェックをつける。</b>やることをタップするとチェック。「NEXT」の「できた！」ボタンでもOK。</li>
+    <li><b>夜に「達成度」を見る。</b>今日のがんばりがグラフに出るよ。100%の日は緑色になる！</li>
+  </ol>
+  <h2>こんなときは</h2>
+  <div class="two">
+    <div class="card"><div class="ct">😵 集中が切れた…</div><p>キャラの右下のボタンをおすと、もどるための声かけが出るよ。「ペンだけ持つ」「1行だけ書き写す」など、小さな一歩から再開しよう。</p></div>
+    <div class="card"><div class="ct">⏸ ストップ／↺ リセット／⏭ 次へ</div><p>ストップは一時停止。リセットは最初から。次へは、いまの時間を終わらせて休憩（または集中）に進むよ。</p></div>
+    <div class="card"><div class="ct">🕘 時間の変えかた</div><p>「集中／休憩／長い休憩」のボタンで切りかえ。分数は⚙「せってい」で変えられるよ（集中の時間は5分きざみ）。</p></div>
+    <div class="card"><div class="ct">👆 キャラをタップ</div><p>キャラをさわると、ひとこと話しかけてくれるよ。</p></div>
+  </div>
+  <div class="card pt"><div class="ct">ポイント</div><p>はじめるのが一番むずかしいから、「まず1問だけ」で十分。タイマーを動かしたら、もう半分できているよ。</p></div>
+</section>
+
+<!-- 03 -->
+<section class="sec" id="s-plan">
+  <span class="tag">// 03 SCHEDULE</span>
+  <h1>予定の入れ方</h1>
+  <p class="lead">アプリでは、「勉強の時間わく」を1つ作って、その中に「やること」を書くよ。作ったやることが、そのまま右の「やることリスト」になる。</p>
+  <ol class="steps">
+    <li>右の「やることリスト」の<b>「＋ 予定をつくる」</b>をおす。</li>
+    <li><b>教科</b>をえらぶ。（国語・数学・英語・理科・社会・音楽・美術・保体・技家など）</li>
+    <li><b>いつ？</b>をえらぶ。<br>・「この日だけ」→ 日にちをえらぶ（テスト前の特別な日など）<br>・「毎週くりかえす」→ 曜日をえらぶ（英語を毎日、など）</li>
+    <li><b>はじめ・おわり</b>の時間を入れる。（1教科 25〜45分くらいがちょうどいいよ）</li>
+    <li><b>やること</b>を、1行に1つずつ書く。（書き方は「07 やることリストの作り方」を見てね）</li>
+    <li><b>「保存」</b>をおす。スケジュールとやることリストに出てくるよ。</li>
+  </ol>
+  <h2>あとから直す</h2>
+  <ul class="dot">
+    <li>右の「スケジュール」の<b>予定をタップ</b>すると、なおしたり消したりできるよ。</li>
+    <li>◀ ▶ で日にちを変えると、別の日の予定も見られるよ。</li>
+    <li>はじめに入っている「サンプル」の予定は、⚙ せってい →「サンプルの予定を消す」で消せるよ。</li>
+  </ul>
+  <div class="card pt"><div class="ct">毎週くりかえす予定のコツ</div><p>毎日やりたいことは、曜日をぜんぶ選んで1回つくるだけ。たとえば「英語 16:30〜16:45」を月〜日で入れておくと、毎日出てくるよ。</p></div>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="s-test">
+  <span class="tag">// 04 TEST</span>
+  <h1>テスト・提出物・やり直し</h1>
+  <p class="lead">テストの日と提出物を入れておくと、「あと何日か」が見えて、計画も立てやすくなるよ。</p>
+  <h2>テストを入れる</h2>
+  <ol class="steps">
+    <li>左の「テストまで」の<b>「編集」</b>をおす。</li>
+    <li>「中間テスト」「期末テスト」などの<b>種類をタップ</b>して、名前を（必要なら）書き足す。例：「2学期 期末テスト」</li>
+    <li><b>日にち</b>を入れて「追加」。いちばん近いテストが、大きく表示されるよ。</li>
+  </ol>
+  <p>入れたテストは、あとから名前も日にちも書きかえられるよ。種類の名前は⚙ せっていで変えられる。</p>
+  <h2>提出物を入れる</h2>
+  <ol class="steps">
+    <li>「編集」の中で、テストの行の<b>「📎」ボタン</b>をおす。</li>
+    <li>提出物の<b>名前・教科・期限</b>を入れて「追加」。（例：ワーク p.10〜40／数学／12月20日）</li>
+  </ol>
+  <ul class="dot"><li>期限の日になると、やることリストの下に<b>「提出物」</b>として自動で出るよ。</li><li>「テストまで」の欄にも「あと3日」と出る。期限をすぎると<span style="color:var(--alert)">赤く</span>なるよ。</li></ul>
+  <div class="card pt"><div class="ct">ポイント</div><p>提出物の期限は、<b>本当の期限の2〜3日前</b>で入れておくと安心。ぎりぎりだと、テスト勉強の時間を食べてしまうよ。</p></div>
+  <h2>テストが終わったら：やり直し</h2>
+  <ol class="steps">
+    <li>テストの日がすぎると、「テストまで」の欄に<b>「📄 ○○の答案が返ってきた」</b>ボタンが出る。</li>
+    <li>答案が返ってきた日を入れて、<b>「つくる」</b>をおす。</li>
+    <li>スケジュールに、<b>「やり直し」の予定が4つ</b>自動で作られるよ。</li>
+  </ol>
+  <table>
+    <tr><th>いつ</th><th>やること</th></tr>
+    <tr><td>返ってきた日</td><td>間違いに印をつける → 原因を4つに分ける → ミスノートに記録</td></tr>
+    <tr><td>3日後</td><td>間違えた問題を、何も見ずに解き直す（まだ間違える問題に☆）</td></tr>
+    <tr><td>1週間後</td><td>☆の問題を、もう一度解き直す</td></tr>
+    <tr><td>次のテストの2週間前</td><td>やり直しノートを見直す（次のテストが入っていれば、それに合わせるよ）</td></tr>
+  </table>
+  <p>原因の4つ：<span class="k">知らなかった</span> <span class="k">ケアレスミス</span> <span class="k">時間が足りなかった</span> <span class="k">理解できていなかった</span></p>
+</section>
+
+<!-- 05 -->
+<section class="sec" id="s-miss">
+  <span class="tag">// 05 MISS NOTE</span>
+  <h1>ミスノート</h1>
+  <p class="lead">まちがえた理由を、1回ずつ記録していくノート。たまると「自分のクセ」が見えて、同じミスが減っていくよ。</p>
+  <div class="say"><img src="assets/face_think.webp" alt=""><div class="bb">ミスは悪いことじゃない。見つけられたら、もう半分直ってるよ。</div></div>
+  <h2>記録する（10秒）</h2>
+  <ol class="steps">
+    <li>キャラの左下の<b>「📝 ミスノート」</b>をおす。</li>
+    <li><b>教科</b>と<b>ミスの種類</b>をタップ。（計算ミス／符号／写し間違い／問題の読み違い／単位・答えの形／見直し不足／知らなかった／理解不足／時間不足）</li>
+    <li>メモは、書かなくてもOK。書くなら1行だけ。（例：x−3を+3と写した）</li>
+    <li>「記録する」をおす。</li>
+  </ol>
+  <h2>集計を見る</h2>
+  <ul class="dot">
+    <li>「集計を見る」で、<b>7日／30日／ぜんぶ</b>の、ミスの種類べつのグラフが見られる。</li>
+    <li>教科ボタンをおすと、<b>数学だけ</b>などにしぼれるよ。</li>
+    <li>いちばん多いミスには、<b>対策のヒント</b>が出る。同じミスが2週間で3回になると、キャラも教えてくれるよ。</li>
+  </ul>
+  <div class="card pt"><div class="ct">使い方のコツ</div>
+    <ul class="dot"><li>テストの返却日と、ワークの解き直しのときに、まとめて記録しよう。</li><li>同じ種類が2回出たら、<b>対策を1つだけ</b>決める。（例：符号に○をつける）</li><li>1週間ごとに「集計」を見て、へったミスをチェック！</li></ul></div>
+  <p>ミスの種類の名前は、⚙ せっていで書きかえたり、ふやしたりできるよ。</p>
+</section>
+
+<!-- 06 -->
+<section class="sec" id="s-howplan">
+  <span class="tag">// 06 HOW TO PLAN</span>
+  <h1>スケジュールの立て方</h1>
+  <p class="lead">コツは「テストの日から<b>逆算</b>する」こと。ゴールから数えると、今日なにをやるかが決まるよ。</p>
+  <div class="say"><img src="assets/face_think.webp" alt=""><div class="bb">先に決めておくと、「何やろう？」で迷う時間がなくなるよ。</div></div>
+  <ol class="steps">
+    <li><b>日にちを書き出す。</b>テストの日・提出物の期限・部活や習いごとの日を、アプリに入れる。（「04 テスト・提出物」を見てね）</li>
+    <li><b>テスト範囲を教科ごとに書き出す。</b>ワークは何ページあるか、教科書はどこまでか、数えておく。</li>
+    <li><b>使える日を数える。</b>テストまでの日にちから、部活や習いごとでつぶれる日を引く。</li>
+    <li><b>1日分に割る。</b>ページ数 ÷ 使える日数。（下の例を見てね）</li>
+    <li><b>勉強の時間わくを決める。</b>平日は2〜3わく、休みの日は午前・午後で3〜4わくが目安。1わくは25〜45分。</li>
+    <li><b>予備日を作る。</b>週に1日、「おくれを取りもどす日」を空けておく。予定通りに進まない日があっても大丈夫になるよ。</li>
+  </ol>
+  <div class="card"><div class="ct">例：割りかたの計算</div>
+    <p>数学のワークが <b>60ページ</b>。提出日までに使える日は <b>6日</b>。<br>→ 60 ÷ 6 ＝ <b>1日10ページ</b>。（1日2わくなら、1わく5ページ）</p></div>
+  <h2>テストまでの時期ごとの配分</h2>
+  <table>
+    <tr><th>時期</th><th>やること</th></tr>
+    <tr><td>2週間前〜</td><td>提出物を1周する。テスト範囲を確認する。</td></tr>
+    <tr><td>1週間前〜</td><td>間違えた問題の解き直し（2周目）。暗記もはじめる。</td></tr>
+    <tr><td>直前の3日間</td><td>予想問題や小テストで本番の練習。見直しチェック。</td></tr>
+  </table>
+  <div class="card pt"><div class="ct">提出物のコツ</div><p>提出物のワークは、そのまま勉強になるよ。<b>1周目</b>は提出用に解いて、<b>2周目</b>は間違えた問題だけ解き直そう。</p></div>
+  <h2>1日の時間わくの例（平日）</h2>
+  <table>
+    <tr><th>時間</th><th>教科</th><th>中身</th></tr>
+    <tr><td>16:30〜16:45</td><td><span class="sj" style="--c:#ffd24c">英語</span></td><td>単語と音読（毎日15分）</td></tr>
+    <tr><td>17:00〜17:45</td><td><span class="sj" style="--c:#4cc9ff">数学</span></td><td>ワーク5ページ＋見直し</td></tr>
+    <tr><td>19:30〜20:00</td><td><span class="sj" style="--c:#58f0b0">理科</span>／<span class="sj" style="--c:#c79bff">社会</span></td><td>暗記（日ごとに交代）</td></tr>
+  </table>
+  <h2>教科ごとの考えかた</h2>
+  <div class="two">
+    <div class="card"><div class="ct"><span class="sj" style="--c:#ffd24c">英語</span> 苦手なら「毎日・短く」</div><p>週に1回長くやるより、<b>毎日15分</b>のほうが身につく。単語は隠して思い出す練習、本文は音読。「毎週くりかえす」で毎日入れておこう。</p></div>
+    <div class="card"><div class="ct"><span class="sj" style="--c:#4cc9ff">数学</span> 見直しを予定に入れる</div><p>ケアレスミスは「気をつける」では減らない。やることに<b>「見直しチェック」と「ミスノート記録」</b>を毎回入れよう。</p></div>
+  </div>
+  <p style="margin-top:14px">時間わくを作れたら、中身を「07 やることリストの作り方」で書いていこう。</p>
+</section>
+
+<!-- 07 -->
+<section class="sec" id="s-howtask">
+  <span class="tag">// 07 HOW TO WRITE TASKS</span>
+  <h1>やることリストの作り方</h1>
+  <p class="lead">「やること」は、<b>見た瞬間に手が動く</b>書きかたにするのが大事。アプリの「やること」欄に、1行に1つずつ書いていくよ。</p>
+  <div class="say"><img src="assets/face_cheer.webp" alt=""><div class="bb">小さく、はっきり書くと、はじめやすくなるよ！</div></div>
+  <h2>5つのルール</h2>
+  <ol class="steps">
+    <li><b>1行に1つ。</b>1つの時間わくに、2〜4個がちょうどいいよ。</li>
+    <li><b>動くことば（動詞）で終わる。</b>「解く」「書く」「読む」「見直す」。</li>
+    <li><b>数字を入れる。</b>ページ、問題数、個数、回数。</li>
+    <li><b>15〜25分で終わる大きさにする。</b>大きいときは分ける。</li>
+    <li><b>終わりがわかる。</b>「どこまでやったら○か」が見えるようにする。</li>
+  </ol>
+  <h2>ダメな例 → 直した例</h2>
+  <table>
+    <tr><th>ダメな例</th><th>直した例</th></tr>
+    <tr><td class="b">数学をがんばる</td><td class="g">ワーク p.34〜36を解く</td></tr>
+    <tr><td class="b">英語の勉強</td><td class="g">単語を10個おぼえる（前日の分から）</td></tr>
+    <tr><td class="b">テスト範囲をやる</td><td class="g">理科ワーク p.20〜25を解く／間違えた問題に印をつける</td></tr>
+    <tr><td class="b">復習する</td><td class="g">間違えた問題を、何も見ずに解き直す</td></tr>
+    <tr><td class="b">ノートまとめ</td><td class="g">第3章の要点を、ノート1ページにまとめる</td></tr>
+  </table>
+  <div class="card pt"><div class="ct">1わくの中の並べ方</div>
+    <div class="flow"><span>① かんたんな1つ</span><em>▶</em><span>② メインの勉強</span><em>▶</em><span>③ 見直し・記録</span></div>
+    <p>最初は軽いものから入ると、はじめやすいよ。最後は必ず「見直し」で終わろう。</p></div>
+  <h2>コピーして使えるひな形</h2>
+  <p>「コピー」をおして、予定をつくる画面の「やること」にペーストしてね。<b>□</b>のところは、自分のページ数に書きかえよう。</p>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#ffd24c">英語</span><b>毎日15分</b><button class="cp" data-copy="単語を10個おぼえる（前日の分から）&#10;教科書の本文を音読3回">コピー</button></div>
+<pre>単語を10個おぼえる（前日の分から）
+教科書の本文を音読3回</pre></div>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#ffd24c">英語</span><b>テスト前（ワーク）</b><button class="cp" data-copy="ワーク p.□〜□を解く&#10;間違えた問題に印をつける&#10;重要な表現を5つ、見ないで書く">コピー</button></div>
+<pre>ワーク p.□〜□を解く
+間違えた問題に印をつける
+重要な表現を5つ、見ないで書く</pre></div>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#4cc9ff">数学</span><b>ワーク＋見直し</b><button class="cp" data-copy="ワーク p.□〜□を解く&#10;見直しチェック（符号・単位・答えの形・問題文）で全問確認&#10;間違えた問題に印をつける&#10;ミスノートに記録する">コピー</button></div>
+<pre>ワーク p.□〜□を解く
+見直しチェック（符号・単位・答えの形・問題文）で全問確認
+間違えた問題に印をつける
+ミスノートに記録する</pre></div>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#ff8fb1">国語</span><b>漢字・読解</b><button class="cp" data-copy="漢字ワーク p.□〜□を書く&#10;教科書の本文を読んで、要点を3つ書く&#10;重要語句を10個確認する">コピー</button></div>
+<pre>漢字ワーク p.□〜□を書く
+教科書の本文を読んで、要点を3つ書く
+重要語句を10個確認する</pre></div>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#58f0b0">理科</span><span class="sj" style="--c:#c79bff">社会</span><b>暗記</b><button class="cp" data-copy="ワーク p.□〜□を解く&#10;用語を隠して、思い出す練習を10個&#10;図や表を、何も見ずに書いてみる">コピー</button></div>
+<pre>ワーク p.□〜□を解く
+用語を隠して、思い出す練習を10個
+図や表を、何も見ずに書いてみる</pre></div>
+
+  <div class="tpl"><div class="ttl"><span class="sj" style="--c:#ff9b7a">提出物</span><b>しあげる日</b><button class="cp" data-copy="□□を最後まで仕上げる&#10;名前とページを確認する&#10;かばんに入れる">コピー</button></div>
+<pre>□□を最後まで仕上げる
+名前とページを確認する
+かばんに入れる</pre></div>
+
+  <div class="card ok"><div class="ct">仕上げの合言葉</div><p>書いたら、<b>「これ、知らない人が読んでもわかる？」</b>と考えてみよう。わかるなら、いいやることリストだよ。</p></div>
+</section>
+
+<!-- 08 -->
+<section class="sec" id="s-faq">
+  <span class="tag">// 08 HELP</span>
+  <h1>こまったとき</h1>
+  <p class="lead">タップすると、答えが開くよ。</p>
+  <div class="faq"><button class="q">予定をまちがえて入れた</button><div class="a">右の「スケジュール」で、予定をタップ → なおす／消す。やることだけ変えたいときも、同じ画面でできるよ。</div></div>
+  <div class="faq"><button class="q">教科の名前や色を変えたい／ふやしたい</button><div class="a">⚙ せってい の「教科」で、名前を書きかえたり、●をタップして色を変えたり、「＋ 教科をふやす」でふやせるよ。名前を変えると、作った予定の名前も一緒に変わる。</div></div>
+  <div class="faq"><button class="q">タイマーの時間（25分）を変えたい</button><div class="a">⚙ せってい → 「集中する時間」「休憩」「長い休憩」で変えられるよ。集中が続きにくい日は、15分や20分にしてもOK。</div></div>
+  <div class="faq"><button class="q">タイマーの音が鳴らない</button><div class="a">iPadの音量と、サイレントスイッチ（本体の横）を確認してね。⚙ せってい の「終わりの音」がオンかも見てみよう。</div></div>
+  <div class="faq"><button class="q">天気が出ない・場所を変えたい</button><div class="a">ネットにつながっているか確認してね。⚙ せってい の「天気の場所」で、市町村の名前を入れて「さがす」→ えらべるよ。</div></div>
+  <div class="faq"><button class="q">画面が縦になってしまう</button><div class="a">iPadの右上から下にスワイプして「コントロールセンター」を開き、<b>画面の向きのロック</b>をオンにして、横向きにしてね。</div></div>
+  <div class="faq"><button class="q">勉強中に画面が暗くなる</button><div class="a">右上の ☀ ボタンをおすと、画面を消さないようにできるよ。（iPadの設定の「自動ロック」を長くするのも手だよ）</div></div>
+  <div class="faq"><button class="q">記録が消えた・別のiPadで見たい</button><div class="a">予定や記録は、そのiPadの中に保存されているよ。別のiPadや別のブラウザでは、同じ内容は出ないんだ。同じアプリ（ホーム画面のアイコン）から開いているか、確認してね。</div></div>
+  <div class="faq"><button class="q">このガイドをホーム画面に置きたい</button><div class="a">Safariでこのページを開いて、共有ボタン →「ホーム画面に追加」。ダッシュボードとは別のアイコンになるよ。</div></div>
+  <div class="foot">STUDY DESK ・ つかいかたガイド</div>
+</section>
+
+    </main>
+  </div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FACE={tour:"wave",daily:"idle",plan:"idle",test:"joy",miss:"think",howplan:"think",howtask:"cheer",faq:"wave"};
+function show(id,push){
+  if(!$("#s-"+id))id="tour";
+  $$(".sec").forEach(e=>e.classList.toggle("on",e.id==="s-"+id));
+  $$(".nb").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
+  $("#mimg").src="assets/face_"+(FACE[id]||"idle")+".webp";
+  $("#content").scrollTop=0;window.scrollTo(0,0);
+  if(push){try{history.replaceState(null,"","#"+id)}catch(e){}}
+}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest(".nb");if(b)show(b.dataset.s,1)});
+$$(".faq .q").forEach(q=>q.addEventListener("click",()=>q.parentNode.classList.toggle("on")));
+$$(".cp").forEach(b=>b.addEventListener("click",async()=>{
+  const t=b.dataset.copy;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e){}}
+  const o=b.textContent;b.textContent=ok?"コピーした！":"うまくいかない…（長おしで選んでね）";b.classList.toggle("done",ok);
+  setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1800);
+}));
+["tour","daily","plan","test","miss","howplan","howtask","faq"].forEach(n=>{const i=new Image();i.src="assets/face_"+({tour:"wave",daily:"idle",plan:"idle",test:"joy",miss:"think",howplan:"think",howtask:"cheer",faq:"wave"}[n])+".webp"});
+const h=(location.hash||"").slice(1);if(h)show(h);
+})();
+/* ---------- background: nebula, crystals, orbit lines (original artwork, drawn in code) ---------- */
+(()=>{
+const cv=document.getElementById("bg"),c=cv.getContext("2d");
+if(!c)return;
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,neb=null,items=[],stars=[],last=0;
+const R=(a,b)=>a+Math.random()*(b-a);
+function buildNeb(){
+  const nw=560,nh=400;neb=document.createElement("canvas");neb.width=nw;neb.height=nh;const n=neb.getContext("2d");
+  n.globalCompositeOperation="lighter";
+  const cols=[[20,90,255],[40,150,255],[90,200,255],[10,50,190],[150,225,255]];
+  for(let i=0;i<150;i++){
+    const a=Math.random()*6.283,rr=Math.pow(Math.random(),.55)*.46+.12;
+    const x=nw/2+Math.cos(a)*rr*nw*(.95+Math.random()*.15),y=nh/2+Math.sin(a)*rr*nh*(.95+Math.random()*.15);
+    const r=R(22,78)*(1.1-rr*.5),k=cols[Math.floor(Math.random()*cols.length)],al=R(.05,.17)*(rr>.35?1:.6);
+    const g=n.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${k[0]},${k[1]},${k[2]},${al})`);g.addColorStop(1,`rgba(${k[0]},${k[1]},${k[2]},0)`);
+    n.fillStyle=g;n.fillRect(x-r,y-r,r*2,r*2);
+  }
+  for(let i=0;i<60;i++){ // wispy streaks
+    const a=Math.random()*6.283,rr=R(.25,.5);n.save();n.translate(nw/2+Math.cos(a)*rr*nw,nh/2+Math.sin(a)*rr*nh);n.rotate(a+1.57+R(-.4,.4));
+    const L=R(40,120),g=n.createLinearGradient(-L,0,L,0);g.addColorStop(0,"rgba(120,210,255,0)");g.addColorStop(.5,`rgba(150,225,255,${R(.06,.16)})`);g.addColorStop(1,"rgba(120,210,255,0)");
+    n.fillStyle=g;n.fillRect(-L,-R(1.5,5),L*2,R(3,9));n.restore();
+  }
+  const cg=n.createRadialGradient(nw/2,nh/2,0,nw/2,nh/2,nw*.34);cg.addColorStop(0,"rgba(30,100,255,.22)");cg.addColorStop(1,"rgba(30,100,255,0)");n.fillStyle=cg;n.fillRect(0,0,nw,nh);
+}
+function init(){
+  items=[];const n=Math.round(Math.max(26,Math.min(46,W*H/26000)));
+  for(let i=0;i<n;i++){
+    const bubble=Math.random()<.28,s=bubble?R(5,15):Math.pow(Math.random(),1.6)*24+6;
+    items.push({k:bubble?"b":"c",x:R(0,W),y:R(0,H),s,vx:R(-.12,.12),vy:R(-.14,.1),a:R(0,6.28),va:R(-.006,.006),ph:R(0,6.28),t:R(0,1)});
+  }
+  stars=[];for(let i=0;i<90;i++)stars.push({x:R(0,W),y:R(0,H),r:R(.4,1.4),ph:R(0,6.28),sp:R(.6,2)});
+}
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+"px";cv.style.height=H+"px";c.setTransform(dpr,0,0,dpr,0,0);
+  buildNeb();init();draw(performance.now());
+}
+function cube(x,y,s,a,lit,al){
+  const p=[];for(let i=0;i<6;i++){const t=a+i*Math.PI/3;p.push([x+Math.cos(t)*s,y+Math.sin(t)*s*.92])}
+  const ctr=[x,y],f=(pts,col)=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();c.fillStyle=col;c.fill()};
+  c.globalAlpha=al;
+  f([p[0],p[1],p[2],ctr],`rgba(${190+lit*60|0},${225+lit*30|0},255,.95)`);
+  f([p[2],p[3],p[4],ctr],`rgba(${70+lit*40|0},${130+lit*50|0},${230},.9)`);
+  f([p[4],p[5],p[0],ctr],`rgba(${20},${60+lit*30|0},${170},.9)`);
+  c.strokeStyle="rgba(200,235,255,.7)";c.lineWidth=.8;c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<6;i++)c.lineTo(p[i][0],p[i][1]);c.closePath();c.stroke();
+  c.beginPath();c.moveTo(ctr[0],ctr[1]);c.lineTo(p[0][0],p[0][1]);c.moveTo(ctr[0],ctr[1]);c.lineTo(p[2][0],p[2][1]);c.moveTo(ctr[0],ctr[1]);c.lineTo(p[4][0],p[4][1]);c.stroke();
+  c.globalAlpha=1;
+}
+function draw(now){
+  const t=now/1000,cx=W*.5,cy=H*.5;
+  c.clearRect(0,0,W,H);
+  const bg=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.75);bg.addColorStop(0,"#0a2155");bg.addColorStop(.55,"#050f2c");bg.addColorStop(1,"#02060f");
+  c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // nebula (slow breathing)
+  c.save();c.translate(cx,cy*.98);c.rotate(Math.sin(t*.05)*.04);const sc=1+Math.sin(t*.4)*.015;
+  const nw=W*.9*sc,nh=H*1.05*sc;c.globalAlpha=.95;c.globalCompositeOperation="lighter";c.drawImage(neb,-nw/2,-nh/2,nw,nh);
+  c.globalAlpha=.5;c.rotate(.5);c.drawImage(neb,-nw*.36,-nh*.36,nw*.72,nh*.72);c.restore();c.globalCompositeOperation="source-over";
+  // thin horizontal lines bowing around the centre
+  c.lineWidth=1;
+  for(let i=-9;i<=9;i++){
+    const y0=cy+i*H*.052,bow=(y0-cy)*.16;
+    c.strokeStyle=`rgba(130,200,255,${.2-Math.abs(i)*.012})`;c.beginPath();c.moveTo(0,y0);c.quadraticCurveTo(cx,y0+bow,W,y0);c.stroke();
+  }
+  c.save();c.setLineDash([90,1100]);c.lineDashOffset=-t*140;c.strokeStyle="rgba(190,235,255,.55)";c.lineWidth=1.4;
+  for(let i=-8;i<=8;i+=2){const y0=cy+i*H*.052,bow=(y0-cy)*.16;c.beginPath();c.moveTo(0,y0);c.quadraticCurveTo(cx,y0+bow,W,y0);c.stroke()}c.restore();
+  // orbit rings
+  for(let k=0;k<3;k++){
+    const r=H*(.3+k*.13);c.save();c.translate(cx,cy);c.rotate(t*(.05+k*.02)*(k%2?-1:1));
+    c.strokeStyle=`rgba(140,210,255,${.2-k*.04})`;c.lineWidth=1.2;c.setLineDash(k===1?[3,9]:[]);c.beginPath();c.arc(0,0,r,.2,2.7);c.stroke();c.beginPath();c.arc(0,0,r,3.4,5.9);c.stroke();c.restore();
+  }
+  // stars
+  for(const s of stars){c.globalAlpha=.25+.65*Math.abs(Math.sin(t*s.sp+s.ph));c.fillStyle="#cfeaff";c.fillRect(s.x,s.y,s.r,s.r)}
+  c.globalAlpha=1;
+  // crystals & bubbles
+  for(const o of items){
+    o.x+=o.vx;o.y+=o.vy;o.a+=o.va;
+    if(o.x<-40)o.x=W+40;if(o.x>W+40)o.x=-40;if(o.y<-40)o.y=H+40;if(o.y>H+40)o.y=-40;
+    const lit=.5+.5*Math.sin(t*.8+o.ph),near=1-Math.min(1,Math.hypot(o.x-cx,o.y-cy)/(W*.6));
+    if(o.k==="c"){
+      if(o.s>16){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,o.s*2.4);g.addColorStop(0,"rgba(120,200,255,.28)");g.addColorStop(1,"rgba(120,200,255,0)");c.fillStyle=g;c.fillRect(o.x-o.s*2.4,o.y-o.s*2.4,o.s*4.8,o.s*4.8)}
+      cube(o.x,o.y,o.s,o.a,lit,.55+.4*near);
+    }else{
+      c.globalAlpha=.35+.4*near;c.strokeStyle="rgba(190,230,255,.9)";c.lineWidth=1;c.beginPath();c.arc(o.x,o.y,o.s,0,6.283);c.stroke();
+      c.fillStyle="rgba(160,215,255,.12)";c.fill();c.fillStyle="rgba(255,255,255,.8)";c.beginPath();c.arc(o.x-o.s*.35,o.y-o.s*.35,o.s*.18,0,6.283);c.fill();c.globalAlpha=1;
+    }
+  }
+}
+function loop(now){
+  requestAnimationFrame(loop);
+  if(document.hidden||now-last<33)return;last=now;draw(now);
+}
+resize();addEventListener("resize",()=>{resize()});
+if(!still)requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
