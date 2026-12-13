@@ -81,7 +81,7 @@ img{-webkit-user-drag:none}
   <div class="col">
     <style>
     .clockp{flex:0 0 auto;align-items:center;padding:8px 10px 10px}
-    .clockp svg{width:min(100%,176px);height:auto;display:block;filter:drop-shadow(0 0 14px rgba(95,210,255,.25))}
+    .clockp svg{width:min(100%,150px);height:auto;display:block;filter:drop-shadow(0 0 14px rgba(95,210,255,.25))}
     .dateline{font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.1em;margin-top:2px}
     .dateline small{font-family:var(--fj);color:var(--cyan);font-size:13px;margin-left:6px}
     .digi{font-family:var(--fd);font-size:12px;color:var(--mute);letter-spacing:.2em}
@@ -174,6 +174,8 @@ img{-webkit-user-drag:none}
     .hs span{font-size:10px;color:var(--mute)}
     .sos{position:absolute;right:0;bottom:56px;z-index:6;height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,184,76,.7);background:rgba(40,26,6,.6);color:var(--warn);font-weight:700;font-size:13px;cursor:pointer}
     .sos:active{background:rgba(255,184,76,.35)}
+    .mbtn{position:absolute;left:0;bottom:56px;z-index:6;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line2);background:rgba(5,20,48,.7);color:var(--cyan);font-weight:700;font-size:13px;cursor:pointer}
+    .mbtn:active{background:rgba(47,123,255,.4)}
     .cap{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-family:var(--fd);font-size:11px;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 8px rgba(95,210,255,.8);z-index:5}
 
     .hud{flex:0 0 auto;flex-direction:row;align-items:center;gap:14px;padding:10px 14px;background:rgba(4,12,30,.66)}
@@ -222,6 +224,7 @@ img{-webkit-user-drag:none}
           <div class="hs"><b id="hsPomo">0</b><span>ポモドーロ</span></div>
           <div class="hs"><b id="hsStreak">0</b><span>れんぞく日数</span></div>
         </div>
+        <button class="mbtn" data-act="miss">📝 ミスノート</button>
         <button class="sos" data-act="sos">😵 集中が切れた…</button>
         <div class="cap" id="cap">STATUS ▸ 待機中</div>
       </div>
@@ -333,7 +336,25 @@ textarea.in{height:104px;padding:8px 10px;resize:none;line-height:1.5}
 .btn.pri{background:linear-gradient(180deg,rgba(95,210,255,.4),rgba(47,123,255,.4));border-color:var(--cyan)}
 .btn.del{color:var(--alert);border-color:rgba(255,77,94,.6);background:rgba(255,77,94,.08);flex:0 0 100px}
 .btn:active{transform:scale(.98)}
-.trow{display:grid;grid-template-columns:1fr 150px 64px;gap:6px;margin-bottom:6px;align-items:center}
+.prow{display:grid;grid-template-columns:1fr 92px 138px 56px;gap:6px;margin-bottom:6px;align-items:center}
+.prow .in{height:40px;font-size:15px;padding:0 8px}
+.od{margin-left:8px;font-size:11px;color:var(--alert);border:1px solid var(--alert);border-radius:4px;padding:0 5px;font-weight:700}
+.tlist.subl .od2 span:last-child{color:var(--alert);font-weight:700}
+.tlist.subl .soon span:last-child{color:var(--warn);font-weight:700}
+.retb{margin-top:6px;height:34px;width:100%;color:var(--warn);border-color:rgba(255,184,76,.7);background:rgba(255,184,76,.1)}
+.test{flex:0 0 auto}
+.col:first-child{overflow-y:auto}
+.seg{margin-bottom:6px}
+.hb{display:grid;grid-template-columns:104px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.hb .tr{height:14px;border-radius:4px;background:rgba(95,210,255,.12);overflow:hidden}
+.hb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.hb b{font-family:var(--fd);text-align:right}
+.mrec{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.mrec .dt{color:var(--mute);font-size:11px;white-space:nowrap}
+.mrec .mm{flex:1;min-width:0}
+.mrec .mm small{display:block;color:var(--mute)}
+.tip{border:1px solid rgba(255,184,76,.6);background:rgba(255,184,76,.08);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;margin:8px 0}
+.trow{display:grid;grid-template-columns:1fr 138px 76px 56px;gap:6px;margin-bottom:6px;align-items:center}
 .srow{display:grid;grid-template-columns:36px 1fr 64px;gap:6px;align-items:center;margin-bottom:6px}
 .srow2{display:grid;grid-template-columns:1fr 64px;gap:6px;align-items:center;margin-bottom:6px}
 .trow .in,.srow .in,.srow2 .in{height:40px;font-size:15px}
@@ -374,6 +395,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const DEF_SUBJ=[{n:"国語",c:"#ff8fb1"},{n:"数学",c:"#4cc9ff"},{n:"英語",c:"#ffd24c"},{n:"理科",c:"#58f0b0"},{n:"社会",c:"#c79bff"},{n:"音楽",c:"#ff9f6b"},{n:"美術",c:"#7be0e0"},{n:"保体",c:"#a6e36b"},{n:"技家",c:"#ffb3e6"},{n:"その他",c:"#9db4d4"}];
 const DEF_TT=["中間テスト","期末テスト","実力テスト","小テスト"];
+const DEF_MISS=["計算ミス","符号","写し間違い","問題の読み違い","単位・答えの形","見直し不足","知らなかった","理解不足","時間不足"];
+const TIPS={"計算ミス":"途中式を省かずに、筆算も丁寧に書こう","符号":"符号に○をつけて、最後にもう一度チェックしよう","写し間違い":"写したあと、問題文と1文字ずつ見くらべよう","問題の読み違い":"条件に線を引いて、聞かれていることに○をつけよう","単位・答えの形":"答えを書く前に「単位・形」をチェックしよう","見直し不足":"最後の5分は、必ず見直しに使おう","知らなかった":"カードにして、思い出す練習をしよう","理解不足":"例題を、自分の言葉で説明してみよう","時間不足":"時間をはかって解く練習をしよう"};
 const PAL=["#ff8fb1","#ff9f6b","#ffd24c","#a6e36b","#58f0b0","#7be0e0","#4cc9ff","#c79bff","#ffb3e6","#9db4d4"];
 const sc=n=>{const o=((S&&S.set&&S.set.subjects)||[]).find(x=>x.n===n);return o?o.c:"#9db4d4"};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -399,6 +422,8 @@ let S=load()||seed();
 S.set=Object.assign({focus:25,short:5,long:15,every:4,auto:false,sound:true,city:{name:"福岡市",lat:33.5902,lon:130.4017}},S.set||{});
 if(!Array.isArray(S.set.subjects)||!S.set.subjects.length)S.set.subjects=DEF_SUBJ.map(x=>({...x}));
 if(!Array.isArray(S.set.testTypes)||!S.set.testTypes.length)S.set.testTypes=[...DEF_TT];
+if(!Array.isArray(S.set.missTypes)||!S.set.missTypes.length)S.set.missTypes=[...DEF_MISS];
+S.miss=S.miss||[];
 S.done=S.done||{};S.log=S.log||{};S.blocks=S.blocks||[];S.tests=S.tests||[];
 save();
 
@@ -408,7 +433,10 @@ const blocksFor=d=>{const dow=pY(d).getDay();return S.blocks.filter(b=>b.date?b.
 const doneArr=(d,b)=>((S.done[d]||{})[b.id])||[];
 const isDone=(d,b,i)=>!!doneArr(d,b)[i];
 function setDone(d,b,i,v){const o=(S.done[d]=S.done[d]||{});const a=(o[b.id]=o[b.id]||[]);a[i]=v;for(let k=0;k<b.tasks.length;k++)a[k]=!!a[k];}
-function counts(d){let t=0,c=0;for(const b of blocksFor(d)){t+=b.tasks.length;for(let i=0;i<b.tasks.length;i++)if(isDone(d,b,i))c++}return{t,c}}
+const subsDue=d=>{const o=[];S.tests.forEach(t=>(t.subs||[]).forEach(x=>{if(x.due===d)o.push({t,s:x})}));return o};
+const subsOver=d=>{const o=[];S.tests.forEach(t=>(t.subs||[]).forEach(x=>{if(x.due&&x.due<d&&!x.done)o.push({t,s:x,over:1})}));return o};
+function counts(d){let t=0,c=0;for(const b of blocksFor(d)){t+=b.tasks.length;for(let i=0;i<b.tasks.length;i++)if(isDone(d,b,i))c++}
+  for(const x of subsDue(d)){t++;if(x.s.done)c++}return{t,c}}
 
 /* ---------- clock ---------- */
 (function initClock(){
@@ -544,9 +572,12 @@ function renderSched(){
     const now=d===real&&toMin(b.start)<=nm&&nm<toMin(b.end);
     return `<div class="brow ${now?"now":""} ${fin?"fin":""}" data-edit="${b.id}"><span class="tm2">${b.start}–${b.end}</span><span class="sj" style="--c:${sc(b.subject)}">${esc(b.subject)}</span>${b.sample?'<span class="sample">サンプル</span>':""}<span class="pg">${fin?"✔ ":""}${done}/${b.tasks.length}</span></div>`}).join("")
     :`<div class="empty">この日の予定はまだないよ。<br>「＋ 予定をつくる」から入れてね</div>`;
-  $("#taskBody").innerHTML=bs.length?bs.map(b=>`<div class="tg"><div class="tgh"><span class="sj" style="--c:${sc(b.subject)}">${esc(b.subject)}</span><span>${b.start}〜${b.end}</span></div>${
-    b.tasks.map((t,i)=>`<div class="tk ${isDone(d,b,i)?"d":""}" data-tk="${b.id}|${i}"><span class="cb">✔</span><span class="tt">${esc(t)}</span></div>`).join("")}</div>`).join("")
-    :`<div class="empty">予定をつくると、ここにやることが出てくるよ</div>`;
+  const sl=[...subsDue(d),...(d===real?subsOver(d):[])];
+  const grp=bs.map(b=>`<div class="tg"><div class="tgh"><span class="sj" style="--c:${sc(b.subject)}">${esc(b.subject)}</span><span>${b.start}〜${b.end}</span></div>${
+    b.tasks.map((t,i)=>`<div class="tk ${isDone(d,b,i)?"d":""}" data-tk="${b.id}|${i}"><span class="cb">✔</span><span class="tt">${esc(t)}</span></div>`).join("")}</div>`).join("");
+  const sg=sl.length?`<div class="tg"><div class="tgh"><span class="sj" style="--c:#ff9b7a">提出物</span><span>期限の日にやること</span></div>${
+    sl.map(x=>`<div class="tk ${x.s.done?"d":""}" data-sub="${x.t.id}|${x.s.id}"><span class="cb">✔</span><span class="tt">${esc(x.s.subject)}：${esc(x.s.name)}${x.over?'<span class="od">期限すぎ</span>':""}</span></div>`).join("")}</div>`:"";
+  $("#taskBody").innerHTML=(grp||sg)?grp+sg:`<div class="empty">予定をつくると、ここにやることが出てくるよ</div>`;
 }
 function renderNext(){
   const n=nextTask();
@@ -570,12 +601,20 @@ function renderAch(){
 }
 function renderTests(){
   const t=pY(today0),list=S.tests.map(x=>({...x,dd:Math.round((pY(x.date)-t)/864e5)})).filter(x=>x.dd>=0).sort((a,b)=>a.dd-b.dd);
-  const p=$("#testP");
-  if(!list.length){p.classList.remove("hot");$("#testBody").innerHTML=`<div class="empty">テストの日をとうろくしよう<br>「＋ 編集」から入れられるよ</div>`;return}
-  const f=list[0],d=pY(f.date);p.classList.toggle("hot",f.dd<=3);
-  let big=f.dd===0?`<b>今日!</b>`:`<b>${f.dd}</b><span>日</span>`;
-  $("#testBody").innerHTML=`<div class="big"><span>あと</span>${big}</div><div class="nm">${esc(f.name)}${f.sample?'<span class="sample">サンプル</span>':""}</div><div class="dt">${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})</div>`+
-    (list.length>1?`<div class="tlist">${list.slice(1,3).map(x=>`<div><span>${esc(x.name)}</span><span>あと${x.dd}日</span></div>`).join("")}</div>`:"");
+  const p=$("#testP");let h="";
+  if(!list.length){p.classList.remove("hot");h=`<div class="empty" style="padding:6px 4px">テストの日をとうろくしよう<br>「編集」から入れられるよ</div>`}
+  else{
+    const f=list[0],d=pY(f.date);p.classList.toggle("hot",f.dd<=3);
+    const big=f.dd===0?`<b>今日!</b>`:`<b>${f.dd}</b><span>日</span>`;
+    h=`<div class="big"><span>あと</span>${big}</div><div class="nm">${esc(f.name)}${f.sample?'<span class="sample">サンプル</span>':""}</div><div class="dt">${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})</div>`+
+      (list.length>1?`<div class="tlist">${list.slice(1,2).map(x=>`<div><span>${esc(x.name)}</span><span>あと${x.dd}日</span></div>`).join("")}</div>`:"");
+  }
+  const subs=[];S.tests.forEach(x=>(x.subs||[]).forEach(y=>{if(!y.done&&y.due)subs.push({y,dd:Math.round((pY(y.due)-t)/864e5)})}));
+  subs.sort((a,b)=>a.dd-b.dd);
+  if(subs.length)h+=`<div class="tlist subl">${subs.slice(0,2).map(x=>`<div class="${x.dd<0?"od2":x.dd<=1?"soon":""}"><span>📎 ${esc(x.y.subject)} ${esc(x.y.name)}</span><span>${x.dd<0?"期限すぎ":x.dd===0?"今日まで":"あと"+x.dd+"日"}</span></div>`).join("")}</div>`;
+  const pend=S.tests.filter(x=>!x.returned&&!x.sample&&pY(x.date)<t&&(t-pY(x.date))/864e5<=45).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(pend)h+=`<button class="sbtn retb" data-ret="${pend.id}">📄 ${esc(pend.name)}の答案が返ってきた</button>`;
+  $("#testBody").innerHTML=h;
 }
 function renderAll(){renderSched();renderNext();renderAch();renderTests();renderTimer()}
 
@@ -613,7 +652,7 @@ function blockSheet(id){
 }
 function alert_(m){let n=$("#sheetErr");if(!n){n=document.createElement("div");n.id="sheetErr";n.className="note";n.style.color="var(--alert)";n.style.fontWeight="700";sh.appendChild(n)}n.textContent=m}
 function testSheet(){
-  const rows=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="trow"><input class="in" data-tn="${x.id}" value="${esc(x.name)}"><input class="in" type="date" data-td="${x.id}" value="${x.date}"><button class="sbtn" data-dt="${x.id}">消す</button></div>`).join("")||`<div class="empty">まだないよ</div>`;
+  const rows=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="trow"><input class="in" data-tn="${x.id}" value="${esc(x.name)}"><input class="in" type="date" data-td="${x.id}" value="${x.date}"><button class="sbtn" data-sb="${x.id}">📎${(x.subs||[]).length}</button><button class="sbtn" data-dt="${x.id}">消す</button></div>`).join("")||`<div class="empty">まだないよ</div>`;
   openSheet(`<h3><span class="tag">// TEST</span>テストの日</h3>
   <div class="note" style="margin:-4px 0 8px">名前も日にちも、タップして書きかえられるよ</div>${rows}
   <label class="fl">あたらしく入れる：種類をえらぶ（あとで名前を書きかえてもOK）</label>
@@ -621,10 +660,11 @@ function testSheet(){
   <input class="in" id="tN" placeholder="名前（例：2学期 期末テスト）" style="margin-top:8px">
   <label class="fl">日にち</label><input class="in" type="date" id="tD" value="${addD(today0,14)}">
   <div class="acts"><button class="btn" id="bCan">とじる</button><button class="btn pri" id="tAdd">追加</button></div>
-  <div class="note">種類の名前は「せってい」で変えられるよ。</div>`);
+  <div class="note">📎のボタンで、そのテストの提出物（期限つき）を入れられるよ。種類の名前は「せってい」で変えられるよ。</div>`);
   $("#bCan").onclick=closeSheet;
   sh.onclick=e=>{
-    const d=e.target.closest("[data-dt]");if(d){S.tests=S.tests.filter(x=>x.id!==d.dataset.dt);save();renderTests();testSheet();return}
+    const sb=e.target.closest("[data-sb]");if(sb){subSheet(sb.dataset.sb);return}
+    const d=e.target.closest("[data-dt]");if(d){S.tests=S.tests.filter(x=>x.id!==d.dataset.dt);save();renderAll();testSheet();return}
     const p=e.target.closest("[data-tt]");if(p){$("#tN").value=p.dataset.tt;$("#tN").focus()}
   };
   sh.onchange=e=>{
@@ -636,8 +676,104 @@ function testSheet(){
   };
   $("#tAdd").onclick=()=>{const n=$("#tN").value.trim(),d=$("#tD").value;if(!n||!d){alert_("名前と日にちを入れてね");return}S.tests.push({id:uid(),name:n,date:d});save();renderTests();testSheet()};
 }
+
+function subSheet(id){
+  const t=S.tests.find(x=>x.id===id);if(!t){testSheet();return}t.subs=t.subs||[];
+  const opts=sel=>S.set.subjects.map(x=>`<option ${x.n===sel?"selected":""}>${esc(x.n)}</option>`).join("");
+  const rows=t.subs.map(x=>`<div class="prow"><input class="in" data-pn="${x.id}" value="${esc(x.name)}"><select class="in" data-ps="${x.id}">${opts(x.subject)}</select><input class="in" type="date" data-pd="${x.id}" value="${x.due||""}"><button class="sbtn" data-px="${x.id}">消す</button></div>`).join("")||`<div class="empty">まだないよ</div>`;
+  const dd=addD(t.date,-1)<today0?today0:addD(t.date,-1);
+  openSheet(`<h3><span class="tag">// SUBMIT</span>${esc(t.name)}の提出物</h3>
+  <div class="note" style="margin:-4px 0 8px">名前・教科・期限は、タップして書きかえられるよ。期限の日にやることリストへ出るよ。</div>${rows}
+  <label class="fl">あたらしく入れる</label>
+  <div class="prow"><input class="in" id="pN" placeholder="例）ワーク p.10〜40"><select class="in" id="pS">${opts("")}</select><input class="in" type="date" id="pD" value="${dd}"><span></span></div>
+  <div class="acts"><button class="btn" id="pBack">もどる</button><button class="btn pri" id="pAdd">追加</button></div>`);
+  $("#pBack").onclick=testSheet;
+  $("#pAdd").onclick=()=>{const n=$("#pN").value.trim(),d=$("#pD").value;if(!n||!d){alert_("名前と期限を入れてね");return}
+    t.subs.push({id:uid(),name:n,subject:$("#pS").value,due:d});save();renderAll();subSheet(id)};
+  sh.onclick=e=>{const x=e.target.closest("[data-px]");if(x){t.subs=t.subs.filter(y=>y.id!==x.dataset.px);save();renderAll();subSheet(id)}};
+  sh.onchange=e=>{
+    const el=e.target,k=el.dataset.pn?"pn":el.dataset.ps?"ps":el.dataset.pd?"pd":"";if(!k)return;
+    const y=t.subs.find(z=>z.id===el.dataset[k]);if(!y)return;
+    if(k==="pn"){const v=el.value.trim();if(v)y.name=v;else el.value=y.name}
+    if(k==="ps")y.subject=el.value;
+    if(k==="pd"){if(el.value)y.due=el.value;else el.value=y.due||""}
+    save();renderAll();
+  };
+}
+function retSheet(id){
+  const t=S.tests.find(x=>x.id===id);if(!t)return;
+  openSheet(`<h3><span class="tag">// REDO</span>${esc(t.name)}、おつかれさま！</h3>
+  <div class="note">答案が返ってきた日を入れると、「やり直し」の予定を4つ、スケジュールに作るよ。<br>①返ってきた日：間違いを分ける　②3日後：解き直し　③1週間後：もう一度　④次のテストの前：見直し</div>
+  <label class="fl">答案が返ってきた日</label><input class="in" type="date" id="rD" value="${today0}">
+  <div class="two"><div><label class="fl">やり直しの時間（はじめ）</label><input class="in" type="time" id="rS" value="17:00"></div><div><label class="fl">（おわり）</label><input class="in" type="time" id="rE" value="17:30"></div></div>
+  <div class="acts"><button class="btn del" id="rSkip">作らない</button><button class="btn" id="rBack">やめる</button><button class="btn pri" id="rGo">つくる</button></div>`);
+  $("#rBack").onclick=closeSheet;
+  $("#rSkip").onclick=()=>{t.returned="skip";save();closeSheet();renderAll()};
+  $("#rGo").onclick=()=>{
+    const d0r=$("#rD").value,st=$("#rS").value,en=$("#rE").value;
+    if(!d0r||!st||!en||toMin(en)<=toMin(st)){alert_("日にちと、はじめ・おわりの時間を入れてね");return}
+    const d0=d0r<today0?today0:d0r,nm=`【${t.name}】`;
+    const nxt=S.tests.filter(x=>x.id!==t.id&&x.date>d0).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    let rv=nxt?(addD(nxt.date,-14)>addD(d0,7)?addD(nxt.date,-14):(addD(d0,8)<nxt.date?addD(d0,8):addD(nxt.date,-1))):addD(d0,14);
+    if(rv<d0)rv=d0;
+    if(!S.set.subjects.some(x=>x.n==="やり直し"))S.set.subjects.push({n:"やり直し",c:"#ff7a7a"});
+    const mk=(date,tasks)=>({id:uid(),date,start:st,end:en,subject:"やり直し",tasks:tasks.map(x=>nm+x),redo:1});
+    S.blocks.push(
+      mk(d0,["間違えた問題に印をつける","原因を分ける（知らなかった／ケアレスミス／時間不足／理解不足）","ミスノートに記録する"]),
+      mk(addD(d0,3),["間違えた問題を、何も見ずに解き直す","まだ間違える問題に☆をつける"]),
+      mk(addD(d0,7),["☆の問題をもう一度解き直す"]),
+      mk(rv,[nxt?`次のテスト（${nxt.name}）の前：やり直しノートを見直す`:"やり直しノートを見直す","よく間違えるタイプを確認する"]));
+    t.returned=d0;save();view=d0;closeSheet();renderAll();cheer(null,"やり直しの予定を4つ作ったよ！ここからが伸びるところ","joy");
+  };
+}
+let mS=null,mK=null,mTab="rec",mRange=30,mFilt="";
+function missSheet(){
+  if(!mS)mS=(curBlock()||{}).subject||S.set.subjects[0].n;
+  const sj=S.set.subjects.map(x=>x.n);
+  const head=`<h3><span class="tag">// MISS NOTE</span>ミスノート</h3><div class="pills seg"><button class="pill ${mTab==="rec"?"on":""}" data-mt="rec">記録する</button><button class="pill ${mTab==="sum"?"on":""}" data-mt="sum">集計を見る</button></div>`;
+  let body="";
+  if(mTab==="rec"){
+    body=`<label class="fl">教科</label><div class="pills" id="mpS">${sj.map(k=>`<button class="pill ${k===mS?"on":""}" data-ms="${esc(k)}" style="--c:${sc(k)}">${esc(k)}</button>`).join("")}</div>
+    <label class="fl">ミスの種類</label><div class="pills" id="mpK">${S.set.missTypes.map(k=>`<button class="pill ${k===mK?"on":""}" data-mk="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+    <label class="fl">メモ（なくてもOK）</label><input class="in" id="mM" placeholder="例）x−3 を x+3 と写した">
+    <div class="acts"><button class="btn" id="mCan">とじる</button><button class="btn pri" id="mSave">記録する</button></div>
+    <div class="note">ミスを見つけられるのは、伸びている証拠だよ。</div>`;
+  }else{
+    const lim=mRange?addD(ymd(new Date()),-mRange+1):"0000-00-00";
+    const all=S.miss.filter(x=>x.date>=lim),have=[...new Set(all.map(x=>x.subject))];
+    if(mFilt&&!have.includes(mFilt))mFilt="";
+    const L=all.filter(x=>!mFilt||x.subject===mFilt);
+    const cnt=(key,order)=>{const m={};L.forEach(x=>{m[x[key]]=(m[x[key]]||0)+1});const ks=Object.keys(m).sort((a,b)=>m[b]-m[a]);return ks.map(k=>[k,m[k]])};
+    const bars=a=>{const mx=a.length?a[0][1]:1;return a.map(([k,n])=>`<div class="hb"><span>${esc(k)}</span><span class="tr"><i style="width:${Math.round(n/mx*100)}%"></i></span><b>${n}</b></div>`).join("")};
+    const byT=cnt("type"),byS=cnt("subject");
+    const tip=byT.length&&TIPS[byT[0][0]]?`<div class="tip">いちばん多いのは<b>「${esc(byT[0][0])}」</b>（${byT[0][1]}件）。<br>対策：${TIPS[byT[0][0]]}</div>`:"";
+    const rc=[...L].sort((a,b)=>b.date.localeCompare(a.date)||0).slice(0,6).map(x=>`<div class="mrec"><span class="dt">${x.date.slice(5).replace("-","/")}</span><span class="sj" style="--c:${sc(x.subject)}">${esc(x.subject)}</span><span class="mm">${esc(x.type)}${x.memo?`<small>${esc(x.memo)}</small>`:""}</span><button class="sbtn" data-md="${x.id}" style="height:28px">×</button></div>`).join("");
+    body=`<div class="pills seg">${[[7,"7日"],[30,"30日"],[0,"ぜんぶ"]].map(([v,l])=>`<button class="pill ${mRange===v?"on":""}" data-mr="${v}">${l}</button>`).join("")}</div>
+    <div class="pills seg"><button class="pill ${!mFilt?"on":""}" data-mf="">全教科</button>${have.map(k=>`<button class="pill ${mFilt===k?"on":""}" data-mf="${esc(k)}" style="--c:${sc(k)}">${esc(k)}</button>`).join("")}</div>
+    ${L.length?`<label class="fl">ミスの種類（合計 ${L.length}件）</label>${bars(byT)}${mFilt?"":`<label class="fl">教科べつ</label>${bars(byS)}`}${tip}<label class="fl">さいきんの記録</label>${rc}`:`<div class="empty">まだ記録がないよ。<br>ミスを見つけたら「記録する」から入れてみよう</div>`}
+    <div class="acts"><button class="btn pri" id="mCan">とじる</button></div>`;
+  }
+  openSheet(head+body);
+  const cb=$("#mCan");if(cb)cb.onclick=closeSheet;
+  sh.onclick=e=>{
+    const t=e.target.closest("[data-mt]");if(t){mTab=t.dataset.mt;missSheet();return}
+    const s_=e.target.closest("[data-ms]");if(s_){mS=s_.dataset.ms;$$("#mpS .pill").forEach(x=>x.classList.toggle("on",x===s_));return}
+    const k_=e.target.closest("[data-mk]");if(k_){mK=k_.dataset.mk;$$("#mpK .pill").forEach(x=>x.classList.toggle("on",x===k_));return}
+    const r_=e.target.closest("[data-mr]");if(r_){mRange=+r_.dataset.mr;missSheet();return}
+    const f_=e.target.closest("[data-mf]");if(f_){mFilt=f_.dataset.mf;missSheet();return}
+    const d_=e.target.closest("[data-md]");if(d_){S.miss=S.miss.filter(x=>x.id!==d_.dataset.md);save();missSheet();return}
+  };
+  const sv=$("#mSave");if(sv)sv.onclick=()=>{
+    if(!mK){alert_("ミスの種類をえらんでね");return}
+    S.miss.push({id:uid(),date:ymd(new Date()),subject:mS,type:mK,memo:$("#mM").value.trim()});save();
+    const n=S.miss.filter(x=>x.subject===mS&&x.type===mK&&x.date>=addD(ymd(new Date()),-14)).length,k=mK;
+    closeSheet();anim("poke");face("idle",3000);
+    say(null,n>=3&&TIPS[k]?`「${k}」が${n}回目。対策：${TIPS[k]}`:"記録できた！見つけられたのが成長だよ");
+  };
+}
 function stepper(id,v,min,max,u){return `<div class="stp"><button data-st="${id}|-1">−</button><b id="v_${id}">${v}</b><button data-st="${id}|1">＋</button><span class="dt">${u}</span></div>`}
 const subRows=()=>S.set.subjects.map((x,i)=>`<div class="srow"><button class="cdot" data-sc="${i}" style="background:${x.c}"></button><input class="in" data-sn="${i}" value="${esc(x.n)}"><button class="sbtn" data-sd="${i}">消す</button></div>`).join("");
+const mtRows=()=>S.set.missTypes.map((x,i)=>`<div class="srow2"><input class="in" data-mx="${i}" value="${esc(x)}"><button class="sbtn" data-md2="${i}">消す</button></div>`).join("");
 const ttRows=()=>S.set.testTypes.map((x,i)=>`<div class="srow2"><input class="in" data-tx="${i}" value="${esc(x)}"><button class="sbtn" data-xd="${i}">消す</button></div>`).join("");
 function settingsSheet(){
   const s=S.set,hasSample=S.blocks.some(b=>b.sample)||S.tests.some(t=>t.sample);
@@ -652,6 +788,8 @@ function settingsSheet(){
   <div id="subList">${subRows()}</div><button class="sbtn" id="subAdd">＋ 教科をふやす</button>
   <label class="fl">テストの種類（名前を書きかえできるよ）</label>
   <div id="ttList">${ttRows()}</div><button class="sbtn" id="ttAdd">＋ 種類をふやす</button>
+  <label class="fl">ミスの種類（名前を書きかえできるよ）</label>
+  <div id="mtList">${mtRows()}</div><button class="sbtn" id="mtAdd">＋ 種類をふやす</button>
   <label class="fl">天気の場所：いま「${esc(s.city.name)}」</label>
   <div style="display:flex;gap:8px"><input class="in" id="cq" placeholder="市町村名（例：久留米）"><button class="sbtn" id="cgo" style="height:44px;flex:0 0 70px">さがす</button></div><div id="cres" class="pills" style="margin-top:8px"></div>
   ${hasSample?'<div class="acts"><button class="btn" id="rmSample">サンプルの予定を消す</button></div>':""}
@@ -668,6 +806,8 @@ function settingsSheet(){
     if(e.target.id==="subAdd"){S.set.subjects.push({n:"新しい教科",c:PAL[S.set.subjects.length%PAL.length]});save();$("#subList").innerHTML=subRows();const i=$$("#subList [data-sn]").pop();i.focus();i.select()}
     const xd=e.target.closest("[data-xd]");if(xd&&S.set.testTypes.length>1){S.set.testTypes.splice(+xd.dataset.xd,1);save();$("#ttList").innerHTML=ttRows()}
     if(e.target.id==="ttAdd"){S.set.testTypes.push("新しい種類");save();$("#ttList").innerHTML=ttRows();const i=$$("#ttList [data-tx]").pop();i.focus();i.select()}
+    const md2=e.target.closest("[data-md2]");if(md2&&S.set.missTypes.length>1){S.set.missTypes.splice(+md2.dataset.md2,1);save();$("#mtList").innerHTML=mtRows()}
+    if(e.target.id==="mtAdd"){S.set.missTypes.push("新しい種類");save();$("#mtList").innerHTML=mtRows();const i=$$("#mtList [data-mx]").pop();i.focus();i.select()}
     const cc=e.target.closest("[data-city]");if(cc){const [n,la,lo]=cc.dataset.city.split("|");S.set.city={name:n,lat:+la,lon:+lo};save();localStorage.removeItem&&0;wCache=null;loadWeather(true);settingsSheet()}
   };
   sh.onchange=e=>{
@@ -675,6 +815,9 @@ function settingsSheet(){
     if(n){const i=+n.dataset.sn,o=S.set.subjects[i],v=n.value.trim();
       if(!v||S.set.subjects.some((x,j)=>j!==i&&x.n===v)){n.value=o.n;return}
       S.blocks.forEach(b=>{if(b.subject===o.n)b.subject=v});o.n=v;save()}
+    const mx=e.target.closest("[data-mx]");
+    if(mx){const i=+mx.dataset.mx,v=mx.value.trim();if(!v||S.set.missTypes.some((t,j)=>j!==i&&t===v)){mx.value=S.set.missTypes[i];return}
+      const old=S.set.missTypes[i];S.miss.forEach(m=>{if(m.type===old)m.type=v});if(mK===old)mK=v;S.set.missTypes[i]=v;save()}
     const x=e.target.closest("[data-tx]");
     if(x){const i=+x.dataset.tx,v=x.value.trim();if(!v||S.set.testTypes.some((t,j)=>j!==i&&t===v)){x.value=S.set.testTypes[i];return}S.set.testTypes[i]=v;save()}
   };
@@ -720,9 +863,13 @@ document.addEventListener("click",e=>{
     else if(k==="dnext"){view=addD(view,1);renderSched()}
     else if(k==="addBlock")blockSheet();
     else if(k==="tests")testSheet();
+    else if(k==="miss"){mTab="rec";missSheet()}
     else if(k==="settings")settingsSheet();
     else if(k==="nextDone"){const n=nextTask();if(n){toggleTask(n.d,n.b,n.i)}}
     return}
+  const rt=e.target.closest("[data-ret]");if(rt){retSheet(rt.dataset.ret);return}
+  const sb=e.target.closest("[data-sub]");if(sb){const [ti,si]=sb.dataset.sub.split("|"),tt=S.tests.find(x=>x.id===ti),ss=tt&&(tt.subs||[]).find(x=>x.id===si);
+    if(ss){ss.done=!ss.done;save();renderAll();if(ss.done){const c=counts(today0);if(c.t&&c.c===c.t)cheer("all");else{say(null,"提出物クリア！あんしん、あんしん");anim("happy");face("joy",2500)}}}return}
   const ed=e.target.closest("[data-edit]");if(ed){blockSheet(ed.dataset.edit);return}
   const tk=e.target.closest("[data-tk]");if(tk){const [id,i]=tk.dataset.tk.split("|");const b=S.blocks.find(x=>x.id===id);if(b)toggleTask(view,b,+i);return}
   if(e.target.id==="char"){anim("poke");say("tap");face("wave",2500)}
