@@ -333,6 +333,11 @@ textarea.in{height:104px;padding:8px 10px;resize:none;line-height:1.5}
 .btn.pri{background:linear-gradient(180deg,rgba(95,210,255,.4),rgba(47,123,255,.4));border-color:var(--cyan)}
 .btn.del{color:var(--alert);border-color:rgba(255,77,94,.6);background:rgba(255,77,94,.08);flex:0 0 100px}
 .btn:active{transform:scale(.98)}
+.trow{display:grid;grid-template-columns:1fr 150px 64px;gap:6px;margin-bottom:6px;align-items:center}
+.srow{display:grid;grid-template-columns:36px 1fr 64px;gap:6px;align-items:center;margin-bottom:6px}
+.srow2{display:grid;grid-template-columns:1fr 64px;gap:6px;align-items:center;margin-bottom:6px}
+.trow .in,.srow .in,.srow2 .in{height:40px;font-size:15px}
+.cdot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer}
 .lrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .lrow .nm{flex:1;font-weight:700}.lrow .dt{color:var(--mute);font-size:12px}
 .stp{display:flex;align-items:center;gap:8px}
@@ -367,7 +372,10 @@ const addD=(s,n)=>{const d=pY(s);d.setDate(d.getDate()+n);return ymd(d)};
 const WD=["日","月","火","水","木","金","土"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const SUBJ={"国語":"#ff8fb1","数学":"#4cc9ff","英語":"#ffd24c","理科":"#58f0b0","社会":"#c79bff","その他":"#9db4d4"};
+const DEF_SUBJ=[{n:"国語",c:"#ff8fb1"},{n:"数学",c:"#4cc9ff"},{n:"英語",c:"#ffd24c"},{n:"理科",c:"#58f0b0"},{n:"社会",c:"#c79bff"},{n:"音楽",c:"#ff9f6b"},{n:"美術",c:"#7be0e0"},{n:"保体",c:"#a6e36b"},{n:"技家",c:"#ffb3e6"},{n:"その他",c:"#9db4d4"}];
+const DEF_TT=["中間テスト","期末テスト","実力テスト","小テスト"];
+const PAL=["#ff8fb1","#ff9f6b","#ffd24c","#a6e36b","#58f0b0","#7be0e0","#4cc9ff","#c79bff","#ffb3e6","#9db4d4"];
+const sc=n=>{const o=((S&&S.set&&S.set.subjects)||[]).find(x=>x.n===n);return o?o.c:"#9db4d4"};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
 
@@ -389,6 +397,8 @@ function seed(){
 }
 let S=load()||seed();
 S.set=Object.assign({focus:25,short:5,long:15,every:4,auto:false,sound:true,city:{name:"福岡市",lat:33.5902,lon:130.4017}},S.set||{});
+if(!Array.isArray(S.set.subjects)||!S.set.subjects.length)S.set.subjects=DEF_SUBJ.map(x=>({...x}));
+if(!Array.isArray(S.set.testTypes)||!S.set.testTypes.length)S.set.testTypes=[...DEF_TT];
 S.done=S.done||{};S.log=S.log||{};S.blocks=S.blocks||[];S.tests=S.tests||[];
 save();
 
@@ -532,9 +542,9 @@ function renderSched(){
   $("#schedBody").innerHTML=bs.length?bs.map(b=>{
     const done=b.tasks.filter((_,i)=>isDone(d,b,i)).length,fin=done===b.tasks.length;
     const now=d===real&&toMin(b.start)<=nm&&nm<toMin(b.end);
-    return `<div class="brow ${now?"now":""} ${fin?"fin":""}" data-edit="${b.id}"><span class="tm2">${b.start}–${b.end}</span><span class="sj" style="--c:${SUBJ[b.subject]||SUBJ["その他"]}">${esc(b.subject)}</span>${b.sample?'<span class="sample">サンプル</span>':""}<span class="pg">${fin?"✔ ":""}${done}/${b.tasks.length}</span></div>`}).join("")
+    return `<div class="brow ${now?"now":""} ${fin?"fin":""}" data-edit="${b.id}"><span class="tm2">${b.start}–${b.end}</span><span class="sj" style="--c:${sc(b.subject)}">${esc(b.subject)}</span>${b.sample?'<span class="sample">サンプル</span>':""}<span class="pg">${fin?"✔ ":""}${done}/${b.tasks.length}</span></div>`}).join("")
     :`<div class="empty">この日の予定はまだないよ。<br>「＋ 予定をつくる」から入れてね</div>`;
-  $("#taskBody").innerHTML=bs.length?bs.map(b=>`<div class="tg"><div class="tgh"><span class="sj" style="--c:${SUBJ[b.subject]||SUBJ["その他"]}">${esc(b.subject)}</span><span>${b.start}〜${b.end}</span></div>${
+  $("#taskBody").innerHTML=bs.length?bs.map(b=>`<div class="tg"><div class="tgh"><span class="sj" style="--c:${sc(b.subject)}">${esc(b.subject)}</span><span>${b.start}〜${b.end}</span></div>${
     b.tasks.map((t,i)=>`<div class="tk ${isDone(d,b,i)?"d":""}" data-tk="${b.id}|${i}"><span class="cb">✔</span><span class="tt">${esc(t)}</span></div>`).join("")}</div>`).join("")
     :`<div class="empty">予定をつくると、ここにやることが出てくるよ</div>`;
 }
@@ -571,14 +581,14 @@ function renderAll(){renderSched();renderNext();renderAch();renderTests();render
 
 /* ---------- sheets ---------- */
 const ov=$("#ov"),sh=$("#sheet");
-function openSheet(h){sh.innerHTML=h;ov.classList.add("show");sh.scrollTop=0}
+function openSheet(h){sh.onclick=null;sh.onchange=null;sh.innerHTML=h;ov.classList.add("show");sh.scrollTop=0}
 function closeSheet(){ov.classList.remove("show");sh.innerHTML=""}
 ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
 function blockSheet(id){
   const b=id?S.blocks.find(x=>x.id===id):null;
-  const sub=b?b.subject:"数学",rep=b&&!b.date,dows=b&&b.dows?b.dows:[];
+  const sub=b?b.subject:(S.set.subjects[0]||{n:"その他"}).n,rep=b&&!b.date,dows=b&&b.dows?b.dows:[];
   openSheet(`<h3><span class="tag">// PLAN</span>${b?"予定をなおす":"予定をつくる"}</h3>
-  <label class="fl">教科</label><div class="pills" id="fSub">${Object.keys(SUBJ).map(k=>`<button class="pill ${k===sub?"on":""}" data-s="${k}" style="--c:${SUBJ[k]}">${k}</button>`).join("")}</div>
+  <label class="fl">教科</label><div class="pills" id="fSub">${(()=>{const L=S.set.subjects.map(x=>x.n);if(!L.includes(sub))L.push(sub);return L})().map(k=>`<button class="pill ${k===sub?"on":""}" data-s="${esc(k)}" style="--c:${sc(k)}">${esc(k)}</button>`).join("")}</div>
   <label class="fl">いつ？</label><div class="pills"><button class="pill ${rep?"":"on"}" id="m1">この日だけ</button><button class="pill ${rep?"on":""}" id="m2">毎週くりかえす</button></div>
   <div id="fDate" style="${rep?"display:none":""}"><input class="in" type="date" id="iDate" value="${b&&b.date?b.date:view}" style="margin-top:8px"></div>
   <div id="fDow" class="pills" style="margin-top:8px;${rep?"":"display:none"}">${WD.map((w,i)=>`<button class="pill ${dows.includes(i)?"on":""}" data-w="${i}">${w}</button>`).join("")}</div>
@@ -603,17 +613,32 @@ function blockSheet(id){
 }
 function alert_(m){let n=$("#sheetErr");if(!n){n=document.createElement("div");n.id="sheetErr";n.className="note";n.style.color="var(--alert)";n.style.fontWeight="700";sh.appendChild(n)}n.textContent=m}
 function testSheet(){
-  const t=pY(today0);
-  const rows=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="lrow"><span class="nm">${esc(x.name)}${x.sample?'<span class="sample">サンプル</span>':""}</span><span class="dt">${x.date}</span><button class="sbtn" data-dt="${x.id}">消す</button></div>`).join("")||`<div class="empty">まだないよ</div>`;
-  openSheet(`<h3><span class="tag">// TEST</span>テストの日</h3>${rows}
-  <label class="fl">テストの名前</label><input class="in" id="tN" placeholder="例）期末テスト">
+  const rows=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="trow"><input class="in" data-tn="${x.id}" value="${esc(x.name)}"><input class="in" type="date" data-td="${x.id}" value="${x.date}"><button class="sbtn" data-dt="${x.id}">消す</button></div>`).join("")||`<div class="empty">まだないよ</div>`;
+  openSheet(`<h3><span class="tag">// TEST</span>テストの日</h3>
+  <div class="note" style="margin:-4px 0 8px">名前も日にちも、タップして書きかえられるよ</div>${rows}
+  <label class="fl">あたらしく入れる：種類をえらぶ（あとで名前を書きかえてもOK）</label>
+  <div class="pills">${S.set.testTypes.map(t=>`<button class="pill" data-tt="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+  <input class="in" id="tN" placeholder="名前（例：2学期 期末テスト）" style="margin-top:8px">
   <label class="fl">日にち</label><input class="in" type="date" id="tD" value="${addD(today0,14)}">
-  <div class="acts"><button class="btn" id="bCan">とじる</button><button class="btn pri" id="tAdd">追加</button></div>`);
+  <div class="acts"><button class="btn" id="bCan">とじる</button><button class="btn pri" id="tAdd">追加</button></div>
+  <div class="note">種類の名前は「せってい」で変えられるよ。</div>`);
   $("#bCan").onclick=closeSheet;
-  sh.onclick=e=>{const b=e.target.closest("[data-dt]");if(b){S.tests=S.tests.filter(x=>x.id!==b.dataset.dt);save();renderTests();testSheet()}};
+  sh.onclick=e=>{
+    const d=e.target.closest("[data-dt]");if(d){S.tests=S.tests.filter(x=>x.id!==d.dataset.dt);save();renderTests();testSheet();return}
+    const p=e.target.closest("[data-tt]");if(p){$("#tN").value=p.dataset.tt;$("#tN").focus()}
+  };
+  sh.onchange=e=>{
+    const n=e.target.closest("[data-tn]"),dd=e.target.closest("[data-td]"),t=S.tests.find(x=>x.id===(n?n.dataset.tn:dd?dd.dataset.td:""));
+    if(!t)return;
+    if(n){const v=n.value.trim();if(v)t.name=v;else n.value=t.name}
+    if(dd&&dd.value)t.date=dd.value;else if(dd)dd.value=t.date;
+    delete t.sample;save();renderTests();
+  };
   $("#tAdd").onclick=()=>{const n=$("#tN").value.trim(),d=$("#tD").value;if(!n||!d){alert_("名前と日にちを入れてね");return}S.tests.push({id:uid(),name:n,date:d});save();renderTests();testSheet()};
 }
 function stepper(id,v,min,max,u){return `<div class="stp"><button data-st="${id}|-1">−</button><b id="v_${id}">${v}</b><button data-st="${id}|1">＋</button><span class="dt">${u}</span></div>`}
+const subRows=()=>S.set.subjects.map((x,i)=>`<div class="srow"><button class="cdot" data-sc="${i}" style="background:${x.c}"></button><input class="in" data-sn="${i}" value="${esc(x.n)}"><button class="sbtn" data-sd="${i}">消す</button></div>`).join("");
+const ttRows=()=>S.set.testTypes.map((x,i)=>`<div class="srow2"><input class="in" data-tx="${i}" value="${esc(x)}"><button class="sbtn" data-xd="${i}">消す</button></div>`).join("");
 function settingsSheet(){
   const s=S.set,hasSample=S.blocks.some(b=>b.sample)||S.tests.some(t=>t.sample);
   openSheet(`<h3><span class="tag">// SETTINGS</span>せってい</h3>
@@ -623,6 +648,10 @@ function settingsSheet(){
   <label class="fl">長い休憩までの集中の回数</label>${stepper("every",s.every,2,6,"回")}
   <div class="sw"><span>休憩・集中を自動でつづけて始める</span><button class="tog ${s.auto?"on":""}" data-tg="auto"></button></div>
   <div class="sw"><span>終わりの音</span><button class="tog ${s.sound?"on":""}" data-tg="sound"></button></div>
+  <label class="fl">教科（名前を書きかえできるよ。●をタップで色がかわる）</label>
+  <div id="subList">${subRows()}</div><button class="sbtn" id="subAdd">＋ 教科をふやす</button>
+  <label class="fl">テストの種類（名前を書きかえできるよ）</label>
+  <div id="ttList">${ttRows()}</div><button class="sbtn" id="ttAdd">＋ 種類をふやす</button>
   <label class="fl">天気の場所：いま「${esc(s.city.name)}」</label>
   <div style="display:flex;gap:8px"><input class="in" id="cq" placeholder="市町村名（例：久留米）"><button class="sbtn" id="cgo" style="height:44px;flex:0 0 70px">さがす</button></div><div id="cres" class="pills" style="margin-top:8px"></div>
   ${hasSample?'<div class="acts"><button class="btn" id="rmSample">サンプルの予定を消す</button></div>':""}
@@ -634,7 +663,20 @@ function settingsSheet(){
     if(st){const [k,d]=st.dataset.st.split("|"),lim={focus:[5,60],short:[1,30],long:[5,45],every:[2,6]}[k];
       S.set[k]=Math.min(lim[1],Math.max(lim[0],S.set[k]+ +d*(k==="every"?1:(k==="focus"?5:1))));$("#v_"+k).textContent=S.set[k];save()}
     const tg=e.target.closest("[data-tg]");if(tg){S.set[tg.dataset.tg]=!S.set[tg.dataset.tg];tg.classList.toggle("on");save()}
+    const sc_=e.target.closest("[data-sc]");if(sc_){const o=S.set.subjects[+sc_.dataset.sc],k=PAL.indexOf(o.c);o.c=PAL[(k+1)%PAL.length];sc_.style.background=o.c;save()}
+    const sd=e.target.closest("[data-sd]");if(sd&&S.set.subjects.length>1){S.set.subjects.splice(+sd.dataset.sd,1);save();$("#subList").innerHTML=subRows()}
+    if(e.target.id==="subAdd"){S.set.subjects.push({n:"新しい教科",c:PAL[S.set.subjects.length%PAL.length]});save();$("#subList").innerHTML=subRows();const i=$$("#subList [data-sn]").pop();i.focus();i.select()}
+    const xd=e.target.closest("[data-xd]");if(xd&&S.set.testTypes.length>1){S.set.testTypes.splice(+xd.dataset.xd,1);save();$("#ttList").innerHTML=ttRows()}
+    if(e.target.id==="ttAdd"){S.set.testTypes.push("新しい種類");save();$("#ttList").innerHTML=ttRows();const i=$$("#ttList [data-tx]").pop();i.focus();i.select()}
     const cc=e.target.closest("[data-city]");if(cc){const [n,la,lo]=cc.dataset.city.split("|");S.set.city={name:n,lat:+la,lon:+lo};save();localStorage.removeItem&&0;wCache=null;loadWeather(true);settingsSheet()}
+  };
+  sh.onchange=e=>{
+    const n=e.target.closest("[data-sn]");
+    if(n){const i=+n.dataset.sn,o=S.set.subjects[i],v=n.value.trim();
+      if(!v||S.set.subjects.some((x,j)=>j!==i&&x.n===v)){n.value=o.n;return}
+      S.blocks.forEach(b=>{if(b.subject===o.n)b.subject=v});o.n=v;save()}
+    const x=e.target.closest("[data-tx]");
+    if(x){const i=+x.dataset.tx,v=x.value.trim();if(!v||S.set.testTypes.some((t,j)=>j!==i&&t===v)){x.value=S.set.testTypes[i];return}S.set.testTypes[i]=v;save()}
   };
   const rm=$("#rmSample");if(rm)rm.onclick=()=>{S.blocks=S.blocks.filter(b=>!b.sample);S.tests=S.tests.filter(t=>!t.sample);save();renderAll();settingsSheet()};
   $("#cgo").onclick=async()=>{
